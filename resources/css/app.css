@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Webreca brand tokens (ported from developer-guide.md section 3, which specified
+ * these as Bootstrap CSS variables — this project uses Tailwind instead).
+ * Change a hex here and the whole site follows.
+ */
+@theme {
+    --color-wr-navy: #0b1f3a; /* primary dark — headers, footer, hero background */
+    --color-wr-teal: #00c2a8; /* accent — buttons, links, highlights */
+    --color-wr-amber: #ffb020; /* small highlights — ratings, badges */
+    --color-wr-bg: #f7f9fc; /* alternate section background */
+    --color-wr-body: #22304a; /* default body text */
+
+    --color-wr-teal-dark: #00a892; /* teal button hover */
+    --color-wr-navy-soft: #e6edf7; /* readable text on the navy background */
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-white font-sans text-wr-body antialiased;
+    }
+
+    /* Headings are tighter and navy for a more premium feel (guide section 3). */
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply text-wr-navy tracking-tight;
+    }
+
+    /* Visible focus ring everywhere — required for keyboard accessibility. */
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-wr-teal;
+    }
+}
+
+/*
+ * Tech-stack marquee (block_type: tech_stack_marquee). The track duplicates its
+ * items, so translating by -50% loops seamlessly.
+ */
+@keyframes wr-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    animation: wr-marquee 30s linear infinite;
+}
+
+/*
+ * Long-form content (rich_text blocks, blog posts, case studies, terms/policy).
+ * A lightweight typography layer — no plugin — so authored HTML reads well and,
+ * crucially, images placed *between* paragraphs render responsively. Headings use
+ * `inherit` so the block's text colour (light on a dark/image background) is kept.
+ */
+@layer components {
+    .wr-prose {
+        @apply leading-relaxed;
+    }
+
+    .wr-prose > :first-child {
+        @apply mt-0;
+    }
+
+    .wr-prose p {
+        @apply my-4;
+    }
+
+    .wr-prose h2 {
+        @apply mt-10 mb-3 text-2xl font-bold;
+        color: inherit;
+    }
+
+    .wr-prose h3 {
+        @apply mt-8 mb-2 text-xl font-semibold;
+        color: inherit;
+    }
+
+    .wr-prose ul {
+        @apply my-4 list-disc space-y-1 pl-6;
+    }
+
+    .wr-prose ol {
+        @apply my-4 list-decimal space-y-1 pl-6;
+    }
+
+    .wr-prose a {
+        @apply font-medium text-wr-teal-dark underline;
+    }
+
+    /* An image dropped anywhere in the content flows full-width with breathing room. */
+    .wr-prose img {
+        @apply my-8 w-full rounded-xl shadow-sm;
+    }
+
+    .wr-prose figure {
+        @apply my-8;
+    }
+
+    .wr-prose figure img {
+        @apply my-0;
+    }
+
+    .wr-prose figcaption {
+        @apply mt-3 text-center text-sm text-wr-body/60;
+    }
+
+    .wr-prose blockquote {
+        @apply my-6 border-l-4 border-wr-teal bg-wr-bg p-5 italic;
+    }
+
+    .wr-prose strong {
+        @apply font-semibold;
+        color: inherit;
+    }
+}
